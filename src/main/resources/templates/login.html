@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ocean View - Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .box { max-width: 420px; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        .row { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 6px; }
+        input { width: 100%; padding: 10px; }
+        button { padding: 10px 14px; }
+        .msg { padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+        .err { background: #ffe5e5; border: 1px solid #ffb3b3; }
+        .ok  { background: #e9ffe9; border: 1px solid #b7ffb7; }
+        .hint { color: #666; font-size: 0.95em; }
+    </style>
+</head>
+<body>
+<h2>Ocean View Reservation System</h2>
+
+<div class="box">
+    <div th:if="${error}" class="msg err">
+        Invalid username or password.
+    </div>
+    <div th:if="${logout}" class="msg ok">
+        You have logged out successfully.
+    </div>
+
+    <form th:action="@{/login}" th:object="${loginForm}" method="post">
+        <div class="row">
+            <label>Username</label>
+            <input type="text" th:field="*{username}" placeholder="e.g., admin">
+            <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="hint"></div>
+        </div>
+
+        <div class="row">
+            <label>Password</label>
+            <input type="password" th:field="*{password}" placeholder="e.g., admin123">
+            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="hint"></div>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="hint" style="margin-top: 14px;">
+        Default login (created automatically): <b>admin</b> / <b>admin123</b>
+    </p>
+</div>
+</body>
+</html>

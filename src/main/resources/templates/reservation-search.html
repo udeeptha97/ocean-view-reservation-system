@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Reservation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .row { margin-bottom: 12px; max-width: 420px; }
+        input { width: 100%; padding: 10px; }
+        button { padding: 10px 14px; }
+    </style>
+</head>
+<body>
+<h2>Display Reservation Details</h2>
+
+<form th:action="@{/reservations/search}" method="post">
+    <div class="row">
+        <label>Reservation Number</label>
+        <input type="text" name="reservationNumber" placeholder="e.g., R0001">
+    </div>
+    <button type="submit">Search</button>
+    <a th:href="@{/home}">Back</a>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Not Found</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .box { padding: 16px; border: 1px solid #ffb3b3; background: #ffe5e5; border-radius: 8px; }
+    </style>
+</head>
+<body>
+<h2>Not Found</h2>
+
+<div class="box">
+    <p th:text="${message}">Reservation not found.</p>
+</div>
+
+<p style="margin-top: 16px;">
+    <a th:href="@{/reservations/search}">Search Again</a> |
+    <a th:href="@{/home}">Home</a>
+</p>
+</body>
+</html>

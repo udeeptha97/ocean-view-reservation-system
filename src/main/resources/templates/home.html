@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ocean View - Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        a.button { display:inline-block; padding:10px 14px; margin: 8px 0; border: 1px solid #333; border-radius: 6px; text-decoration:none; color:#000; }
+        .small { color: #666; }
+    </style>
+</head>
+<body>
+<h2>Home</h2>
+<p>Logged in as: <b th:text="${username}">user</b></p>
+
+<div>
+    <a class="button" th:href="@{/reservations/new}">1) Add New Reservation</a><br/>
+    <a class="button" th:href="@{/reservations/search}">2) Display Reservation Details</a><br/>
+    <a class="button" th:href="@{/help}">3) Help Section</a><br/>
+    <a class="button" th:href="@{/exit}">4) Exit</a><br/>
+    <a class="button" th:href="@{/logout}">Logout</a>
+</div>
+
+<p class="small">
+    Tip: You can also use REST endpoints under <code>/api</code> (web services).
+</p>
+</body>
+</html>

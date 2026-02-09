@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Help</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.5; }
+        code { background: #f2f2f2; padding: 2px 6px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<h2>Help / User Guide</h2>
+
+<ol>
+    <li><b>Login</b>: Go to <code>/login</code> and sign in with your username and password.</li>
+    <li><b>Add New Reservation</b>:
+        <ul>
+            <li>Home → “Add New Reservation”</li>
+            <li>Fill reservation number, guest info, room type, check-in and check-out dates.</li>
+            <li>Click “Save Reservation”.</li>
+        </ul>
+    </li>
+    <li><b>Display Reservation Details</b>:
+        <ul>
+            <li>Home → “Display Reservation Details”</li>
+            <li>Enter reservation number and search.</li>
+        </ul>
+    </li>
+    <li><b>Calculate & Print Bill</b>:
+        <ul>
+            <li>Open a reservation details page and click “Calculate & Print Bill”.</li>
+            <li>The bill is calculated based on number of nights × room rate.</li>
+        </ul>
+    </li>
+    <li><b>Exit</b>: Home → “Exit” (you can then close the browser).</li>
+</ol>
+
+<p>
+    Developer tip: H2 database console is available at <code>/h2-console</code>.
+</p>
+
+<p>
+    <a th:href="@{/home}">Back to Home</a>
+</p>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bill</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 720px; max-width: 100%; }
+        td, th { border: 1px solid #ccc; padding: 10px; }
+        .big { font-size: 1.2em; }
+    </style>
+</head>
+<body>
+<h2>Bill</h2>
+
+<table>
+    <tr><th>Reservation Number</th><td th:text="${bill.reservationNumber}"></td></tr>
+    <tr><th>Guest Name</th><td th:text="${bill.guestName}"></td></tr>
+    <tr><th>Room Type</th><td th:text="${bill.roomType}"></td></tr>
+    <tr><th>Check-in</th><td th:text="${bill.checkInDate}"></td></tr>
+    <tr><th>Check-out</th><td th:text="${bill.checkOutDate}"></td></tr>
+    <tr><th>Nights</th><td th:text="${bill.nights}"></td></tr>
+    <tr><th>Rate per night</th><td th:text="${bill.ratePerNight}"></td></tr>
+    <tr class="big"><th>Total</th><td><b th:text="${bill.total}"></b></td></tr>
+</table>
+
+<p style="margin-top: 16px;">
+    <a th:href="@{'/reservations/' + ${bill.reservationNumber}}">Back to reservation</a>
+    <a th:href="@{/home}">Home</a>
+</p>
+
+</body>
+</html>
